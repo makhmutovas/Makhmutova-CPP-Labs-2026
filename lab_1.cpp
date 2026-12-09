@@ -1,20 +1,30 @@
 #include <iostream>
 
 namespace {
-    const int kLowBoundHour{0};
-    const int kLowBoundMinute{0};
-    const int kHighHourLimit{23};
-    const int kHighMinuteLimit{59};
+const int kLowBoundHour{0};
+const int kHighBoundHour{23};
 
-    const int kMorningBeginHour{5};
-    const int kNoonHour{12};
-    const int kEveningBeginHour{18};
+const int kLowBoundMinute{0};
+const int kHighBoundMinute{59};
 
-    const int kSingularBound{1};
-    const int kPluralStart{5};
-    const int kFindLastDigit{10};
-    const int kCaseChangeBegin{11};
-    const int kCaseChangeEnd{20};
+const int kNoonHour{12};
+
+const int kNightBeginHour{0};
+const int kMorningBeginHour{5};
+const int kNoonBeginHour{12};
+const int kEveningBeginHour{18};
+
+const int kSingularBoundHour{1};
+const int kPluralBoundHour{5};
+const int kUpperPluralBoundHour{12};
+
+const int kSingularBoundMinute{1};
+const int kPluralBoundMinute{5};
+
+const int kRemainderDivisor{10};
+
+const int kExceptionBeginMinute{11};
+const int kExceptionEndMinute{20};
 }  // namespace
 
 int main() {
@@ -23,22 +33,22 @@ int main() {
     std::cout << "Введите часы и минуты: ";
     std::cin >> hour >> minute;
 
-    if (hour > kHighHourLimit || hour < kLowBoundHour || minute > kHighMinuteLimit || minute < kLowBoundMinute) {
+    if (hour > kHighBoundHour || hour < kLowBoundHour || minute > kHighBoundMinute || minute < kLowBoundMinute) {
         std::cout << "введены недопустимые данные\n";
         return 1;
     }
 
-    if (hour == kLowBoundHour && minute == kLowBoundMinute) {
+    if (hour == kNightBeginHour && minute == kLowBoundMinute) {
         std::cout << "полночь\n";
         return 0;
     }
 
-    if (hour == kNoonHour && minute == kLowBoundMinute) {
+    if (hour == kNoonBeginHour && minute == kLowBoundMinute) {
         std::cout << "полдень\n";
         return 0;
     }
 
-    int clock {hour};
+    int clock{hour};
 
     if (hour > kNoonHour) {
         clock = hour - kNoonHour;
@@ -46,33 +56,35 @@ int main() {
 
     std::cout << clock;
 
-    if (clock == kSingularBound) {
+    if (clock == kSingularBoundHour) {
         std::cout << " час";
-    } else if (clock > kSingularBound && clock < kMedBound) {
+    } else if (clock > kSingularBoundHour && clock < kPluralBoundHour) {
         std::cout << " часа";
-    } else {
+    } else if (clock >= kPluralBoundHour && clock <= kUpperPluralBoundHour || clock == kLowBoundHour) {
         std::cout << " часов";
     }
 
     if (minute != kLowBoundMinute) {
         std::cout << " " << minute;
 
-        if (minute % kFindLastDigit == kSingularBound && minute != kExceptionsStart) {
+        if (minute % kRemainderDivisor == kSingularBoundMinute && minute != kExceptionBeginMinute) {
             std::cout << " минута";
-        } else if ((minute % kFindLastDigit > kSingularBound && minute % kFindLastDigit < kMedBound) && !(minute > kFindLastDigit && minute < HighBound)) {
+        } else if ((minute % kRemainderDivisor > kSingularBoundMinute && minute % kRemainderDivisor < kPluralBoundMinute) &&
+                   !(minute >= kExceptionBeginMinute && minute < kExceptionEndMinute)) {
             std::cout << " минуты";
-        } else {
+        } else if (minute % kRemainderDivisor >= kPluralBoundMinute || minute % kRemainderDivisor == kLowBoundMinute ||
+                   (minute >= kExceptionBeginMinute && minute <= kExceptionEndMinute)) {
             std::cout << " минут";
         }
     }
 
-    if (hour >= kMorningBegin && hour < kNoonHour) {
+    if (hour >= kMorningBeginHour && hour < kNoonBeginHour) {
         std::cout << " утра";
-    } else if (hour >= kNoonHour && hour < kEveningBegin) {
+    } else if (hour >= kNoonBeginHour && hour < kEveningBeginHour) {
         std::cout << " дня";
-    } else if (hour >= kEveningBegin && hour <= kHighHourLimit) {
+    } else if (hour >= kEveningBeginHour && hour <= kHighBoundHour) {
         std::cout << " вечера";
-    } else {
+    } else if (hour >= kNightBeginHour && hour < kMorningBeginHour) {
         std::cout << " ночи";
     }
 
