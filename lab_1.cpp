@@ -60,7 +60,7 @@ int main() {
         std::cout << " час";
     } else if (clock > kSingularBoundHour && clock < kPluralBoundHour) {
         std::cout << " часа";
-    } else if (clock >= kPluralBoundHour && clock <= kUpperPluralBoundHour || clock == kLowBoundHour) {
+    } else if ((clock >= kPluralBoundHour && clock <= kUpperPluralBoundHour) || clock == kLowBoundHour) {
         std::cout << " часов";
     }
 
