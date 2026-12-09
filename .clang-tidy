@@ -1,5 +1,9 @@
 ---
+<<<<<<< HEAD
 Checks:           'clang-diagnostic-*,clang-analyzer-*,cppcoreguidelines-*,modernize-*,-modernize-use-trailing-return-type,readability-braces-around-statements,readability-isolate-declaration,-cppcoreguidelines-avoid-c-arrays,-modernize-avoid-c-arrays,-cppcoreguidelines-pro-bounds-array-to-pointer-decay,-cppcoreguidelines-pro-bounds-pointer-arithmetic,-cppcoreguidelines-pro-bounds-constant-array-index'
+=======
+Checks:           'clang-diagnostic-*,clang-analyzer-*,cppcoreguidelines-*,modernize-*,-modernize-use-trailing-return-type,readability-braces-around-statements,readability-isolate-declaration,-cppcoreguidelines-avoid-c-arrays,-modernize-avoid-c-arrays,-cppcoreguidelines-pro-bounds-array-to-pointer-decay,-cppcoreguidelines-pro-bounds-pointer-arithmetic,-cppcoreguidelines-pro-bounds-constant-array-index,-modernize-use-auto,-cppcoreguidelines-owning-memory'
+>>>>>>> a796653f8838407d1ad5579624d0aa8f7a5482ba
 WarningsAsErrors: '*'
 FormatStyle:      'file'
 ...

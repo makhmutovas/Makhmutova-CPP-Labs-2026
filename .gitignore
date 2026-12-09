@@ -50,4 +50,7 @@
 .ionide
 
 # End of https://www.toptal.com/developers/gitignore/api/c++,visualstudiocode
+<<<<<<< HEAD
 lab_1.cpp
+=======
+>>>>>>> a796653f8838407d1ad5579624d0aa8f7a5482ba

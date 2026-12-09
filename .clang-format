@@ -110,6 +110,7 @@ ForEachMacros:
   - BOOST_FOREACH
 IfMacros:
   - KJ_IF_MAYBE
+<<<<<<< HEAD
 IncludeBlocks: Regroup
 IncludeCategories:
   - Regex: ^<ext/.*\.h>
@@ -128,6 +129,9 @@ IncludeCategories:
     Priority: 3
     SortPriority: 0
     CaseSensitive: false
+=======
+IncludeBlocks: Preserve
+>>>>>>> a796653f8838407d1ad5579624d0aa8f7a5482ba
 IncludeIsMainRegex: ([-_](test|unittest))?$
 IncludeIsMainSourceRegex: ""
 IndentAccessModifiers: false
